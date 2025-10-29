@@ -1,8 +1,62 @@
-<ActionBar>
-  <Label text="Home"></Label>
+<ActionBar title="Calendar">
+  <Label text="Календарь" class="title"></Label>
 </ActionBar>
 
 <GridLayout>
-  <!-- Add your page content here -->
-  <Label text="Hello" class="text-lg text-center"></Label>
+
+  <GridLayout *ngIf="modal_window_year" class="overlay">
+    <ScrollView orientation="vertical">
+      <StackLayout class="modal_window">
+        <Label *ngFor="let year of years" class="years" [text]="year" (tap)="change_year(year); modal_window_year = false"></Label>
+      </StackLayout>
+    </ScrollView>
+  </GridLayout>
+
+  <StackLayout class="calendar_block">
+
+    <FlexboxLayout class="year_block">
+      <Label text="←" (tap)="ch_year('back')" class="arrow"></Label>
+      <Label (tap)="modal_window_year = !modal_window_year" [text]="year" class="year"></Label>
+      <Label text="→" (tap)="ch_year('forward')" class="arrow"></Label>
+    </FlexboxLayout>
+
+    <FlexboxLayout>
+      <Label [text]="month" class="month"></Label>
+    </FlexboxLayout>
+
+    <FlexboxLayout class="arrows_block">
+      <Label text="←" (tap)="change_month('back')" class="arrow"></Label>
+      <Label text="→" (tap)="change_month('forward')" class="arrow"></Label>
+    </FlexboxLayout>
+
+    <FlexboxLayout class="weekdays_block">
+
+      <Label text="Пн" class="weekday"></Label>
+      <Label text="Вт" class="weekday"></Label>
+      <Label text="Ср" class="weekday"></Label>
+      <Label text="Чт" class="weekday"></Label>
+      <Label text="Пт" class="weekday"></Label>
+      <Label text="Сб" class="dayof"></Label>
+      <Label text="Вс" class="dayof"></Label>
+
+    </FlexboxLayout>
+
+    <FlexboxLayout class="days_block">
+      <StackLayout *ngFor="let day of days">
+        @if (day === current_day && month === current_month && year === current_year) {
+          <Label [text]="day" class="current_day"></Label>
+        }
+        @else {
+          <Label [text]="day" class="day"></Label>
+        }
+      </StackLayout>
+    </FlexboxLayout>
+
+    <FlexboxLayout class="current_month">
+      <Label text="Текущий месяц: "></Label>
+      <Button (tap)="month = current_month; year = current_year; generate_days()" [text]="current_month"></Button>
+    </FlexboxLayout>
+
+  </StackLayout>
+
 </GridLayout>
